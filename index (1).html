@@ -1,0 +1,184 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Counter book"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><title>Dota 2 counter book</title>
+<meta name="claude:search" content="A searchable Dota 2 counter guide. Pick a hero to see counter picks, core items and items to buy against them.">
+<style>:root{--bg:#f1ede8;--c:#fff;--t:#1d1a24;--m:#625c6e;--a:#b3261e;--g:#19734a;--l:#ddd5cc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121019;--c:#1e1b29;--t:#efeaf6;--m:#a59db8;--a:#ff6b57;--g:#57d69a;--l:#37314a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121019;--c:#1e1b29;--t:#efeaf6;--m:#a59db8;--a:#ff6b57;--g:#57d69a;--l:#37314a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 Barlow,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}main{max-width:44rem;margin:auto;padding:16px}
+h1,h2{font-family:Cinzel,serif;margin:0}h1{color:var(--a);font-size:1.7rem}h3{margin:20px 0 8px;font-size:1.05rem}p{color:var(--m);margin:6px 0 12px}
+input{width:100%;padding:14px;font:inherit;border:1px solid var(--l);border-radius:12px;background:var(--c);color:var(--t)}button{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:10px;padding:9px 12px;cursor:pointer}:focus-visible{outline:3px solid var(--a)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:8px}.h{display:flex;align-items:center;gap:8px;text-align:left;line-height:1.2}
+.v{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50% 8px;background:var(--bg);border:1px solid var(--l);font-size:1.15rem}.big{width:64px;height:64px;font-size:2rem}
+.top{display:flex;gap:12px;align-items:center;margin:16px 0}.top h2{flex:1}
+.it{background:var(--c);border:1px solid var(--l);border-left:4px solid var(--a);border-radius:10px;padding:8px 12px;margin:6px 0}.core .it{border-left-color:var(--g)}.it small{display:block;color:var(--m)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--c);border-top:1px solid var(--l)}.bar button{flex:1}main{padding-bottom:90px!important}.on{border-color:var(--a);color:var(--a);font-weight:700}.tabs{display:flex;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0}.tabs button{flex:1;min-height:44px}button{min-height:44px;touch-action:manipulation}button:active{transform:scale(.97)}body{isolation:isolate}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,transparent 46%,rgba(60,150,200,.16) 50%,transparent 54%),radial-gradient(circle at 0 100%,rgba(40,170,100,.3),transparent 55%),radial-gradient(circle at 100% 0,rgba(210,50,40,.3),transparent 55%),repeating-linear-gradient(45deg,rgba(128,120,150,.07) 0 1px,transparent 1px 28px),repeating-linear-gradient(-45deg,rgba(128,120,150,.07) 0 1px,transparent 1px 28px)}.fl{display:flex;gap:8px;margin:8px 0}select{flex:1;min-height:44px;font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:10px;padding:8px}body{font-family:'Noto Sans',system-ui,sans-serif}h1,h2,h3{font-family:Cinzel,serif;font-weight:900;text-transform:uppercase;letter-spacing:.06em;text-shadow:0 2px 3px rgba(0,0,0,.35)}.h span:not(.v),.tabs button,.bar button{font-family:Cinzel,serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.8rem}.pet{position:absolute;bottom:100%;left:0;pointer-events:none;line-height:0;animation:run 14s linear infinite}.pet svg{animation:hop .5s ease-in-out infinite alternate}@keyframes run{0%{left:0;transform:scaleX(1)}49%{transform:scaleX(1)}50%{left:calc(100% - 36px);transform:scaleX(-1)}99%{transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}@keyframes hop{to{transform:translateY(-10px)}}@media(prefers-reduced-motion:reduce){.pet,.pet svg{animation:none}}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans:wght@400;600;700&display=swap">
+<main><div id="home"><h1>Dota 2 counter book</h1><p>Find the enemy hero, then see what to pick and buy.</p><input id="q" type="search" placeholder="Search hero or nickname (am, pa, wk)" aria-label="Search hero"><div class="fl"></div><div id="rc"></div><div class="g" id="l"></div><p>General advice written before patch 7.42, not live win rates.</p></div><div id="dr" hidden><h1>Draft helper</h1><p>Tap up to five enemy heroes.</p><button id="clr">Clear draft</button><div id="en" class="g" style="margin-top:8px"></div><div class="fl"></div><div id="res"></div><h3>Add an enemy</h3><input id="dq" type="search" placeholder="Search enemy hero" aria-label="Search enemy hero"><div id="pick" class="g"></div></div><div id="d" hidden></div></main><nav class="bar"><span class="pet" aria-hidden="true"><svg viewBox="0 0 40 40" width="36" height="36"><path d="M20 12Q19 2 30 3Q29 12 20 12" fill="#57c46a"/><path d="M4 36Q3 11 20 11T36 36Q20 41 4 36Z" fill="#4aa8f0"/><circle cx="15" cy="25" r="4" fill="#fff"/><circle cx="27" cy="25" r="4" fill="#fff"/><circle cx="16" cy="26" r="2.2" fill="#17131f"/><circle cx="28" cy="26" r="2.2" fill="#17131f"/><path d="M18 32q3 3 6 0" fill="none" stroke="#17131f" stroke-width="1.5"/></svg></span><button id="all" class="on">🏠 Heroes</button><button id="find">🔍 Search</button><button id="draft">⚔️ Draft</button><button id="fav">★ Favorites</button></nav>
+<script>
+const I={bkb:"Black King Bar",bf:"Battle Fury",manta:"Manta Style",aby:"Abyssal Blade",blink:"Blink Dagger",bm:"Blade Mail",pipe:"Pipe of Insight",crim:"Crimson Guard",force:"Force Staff",glim:"Glimmer Cape",ghost:"Ghost Scepter",eul:"Eul’s Scepter",lotus:"Lotus Orb",hex:"Scythe of Vyse",orchid:"Orchid / Bloodthorn",null:"Nullifier",mkb:"Monkey King Bar",halb:"Heaven’s Halberd",ac:"Assault Cuirass",shiva:"Shiva’s Guard",sv:"Spirit Vessel",ags:"Aghanim’s Scepter",des:"Desolator",dae:"Daedalus",bfly:"Butterfly",skadi:"Eye of Skadi",sat:"Satanic",linken:"Linken’s Sphere",mael:"Mjollnir",mom:"Mask of Madness",radi:"Radiance",heart:"Heart of Tarrasque",gg:"Guardian Greaves",mek:"Mekansm",aether:"Aether Lens",refr:"Refresher Orb",dagon:"Dagon",ether:"Ethereal Blade",kaya:"Kaya and Sange",blood:"Bloodstone",sb:"Silver Edge",diff:"Diffusal Blade",mage:"Mage Slayer",gem:"Gem of True Sight",dust:"Dust and Sentries",sny:"Sange and Yasha",arc:"Arcane Boots",drums:"Drum of Endurance",shard:"Aghanim’s Shard",solar:"Solar Crest",hurr:"Hurricane Pike",gle:"Gleipnir",mjo:"Maelstrom",rod:"Rod of Atos",wind:"Wind Waker",har:"Harpoon",hotd:"Helm of the Overlord",sj:"Shadow Blade"};
+const D=`Abaddon;Ancient Apparition,Axe,Doom;radi manta ags;sv sat
+Alchemist;Ancient Apparition,Lifestealer,Bane;radi blink bkb;sv sat
+Ancient Apparition;Spirit Breaker,Storm Spirit,Clockwerk;aether glim ags;bkb blink
+Anti-Mage;Axe,Legion Commander,Lion;bf manta aby;hex orchid
+Arc Warden;Spirit Breaker,Clockwerk,Phantom Assassin;mael skadi hex;blink orchid
+Axe;Viper,Necrophos,Venomancer;blink bm bkb;force skadi
+Bane;Lifestealer,Juggernaut,Abaddon;aether glim blink;bkb lotus
+Batrider;Silencer,Viper,Disruptor;blink bkb force;lotus force
+Beastmaster;Earthshaker,Medusa,Sven;blink hotd bkb;crim mael
+Bloodseeker;Lion,Legion Commander,Disruptor;mael bkb bfly;eul halb
+Bounty Hunter;Slardar,Zeus,Tinker;drums sv solar;dust gem
+Brewmaster;Silencer,Outworld Destroyer,Disruptor;blink ags refr;orchid eul
+Bristleback;Viper,Necrophos,Slark;bm crim heart;sv sb
+Broodmother;Earthshaker,Legion Commander,Axe;orchid manta bkb;crim shiva
+Centaur Warrunner;Lifestealer,Viper,Necrophos;blink bm pipe;sv sb
+Chaos Knight;Earthshaker,Leshrac,Sven;sny aby heart;crim mjo
+Chen;Spirit Breaker,Nyx Assassin,Spectre;mek gg hotd;blink crim
+Clinkz;Bounty Hunter,Slardar,Axe;des orchid dae;dust ghost
+Clockwerk;Lifestealer,Juggernaut,Ursa;bm force solar;force lotus
+Crystal Maiden;Pudge,Spirit Breaker,Nyx Assassin;glim force bkb;blink bkb
+Dark Seer;Silencer,Doom,Nyx Assassin;blink gg shiva;orchid bkb
+Dark Willow;Spirit Breaker,Lifestealer,Juggernaut;aether eul ags;bkb gem
+Dawnbreaker;Viper,Ursa,Necrophos;blink des bkb;halb sv
+Dazzle;Axe,Ancient Apparition,Nyx Assassin;gg glim solar;sv null
+Death Prophet;Anti-Mage,Lifestealer,Silencer;eul bkb shiva;sv orchid
+Disruptor;Nyx Assassin,Spirit Breaker,Lifestealer;aether glim ags;bkb lotus
+Doom;Oracle,Abaddon,Silencer;blink bm shiva;linken lotus
+Dragon Knight;Viper,Ursa,Lifestealer;blink bkb ac;sb halb
+Drow Ranger;Phantom Assassin,Spirit Breaker,Spectre;hurr manta bkb;blink bm
+Earth Spirit;Silencer,Lifestealer,Outworld Destroyer;sv blink bkb;orchid lotus
+Earthshaker;Silencer,Rubick,Viper;blink ags bkb;eul bkb
+Elder Titan;Anti-Mage,Lifestealer,Nyx Assassin;sv ags pipe;bkb blink
+Ember Spirit;Puck,Lion,Anti-Mage;mael bkb shiva;hex orchid
+Enchantress;Spirit Breaker,Clockwerk,Phantom Assassin;hurr force mkb;blink halb
+Enigma;Silencer,Rubick,Vengeful Spirit;blink bkb refr;eul bkb
+Faceless Void;Axe,Lion,Bane;mom mael bkb;ghost hex
+Grimstroke;Nyx Assassin,Lifestealer,Spirit Breaker;aether glim ags;bkb manta
+Gyrocopter;Anti-Mage,Phantom Assassin,Spectre;manta bkb sat;bm pipe
+Hoodwink;Spirit Breaker,Clockwerk,Phantom Assassin;mael gle dae;bkb blink
+Huskar;Ancient Apparition,Axe,Necrophos;sny sat bkb;sv halb
+Invoker;Anti-Mage,Nyx Assassin,Clockwerk;ags blink refr;bkb mage
+Io;Ancient Apparition,Spirit Breaker,Lion;mek gg heart;sv hex
+Jakiro;Nyx Assassin,Spirit Breaker,Anti-Mage;force glim ags;bkb blink
+Juggernaut;Axe,Lion,Disruptor;bf manta skadi;ghost halb
+Keeper of the Light;Spirit Breaker,Nyx Assassin,Anti-Mage;glim force ags;blink orchid
+Kez;Axe,Lion,Legion Commander;des sny bkb;halb ghost
+Kunkka;Slark,Lifestealer,Outworld Destroyer;bf blink dae;linken bkb
+Largo;Ancient Apparition,Silencer,Doom;mek pipe gg;orchid sv
+Legion Commander;Oracle,Dazzle,Winter Wyvern;blink bm bkb;force ghost
+Leshrac;Anti-Mage,Nyx Assassin,Pugna;blood eul shiva;pipe bkb
+Lich;Spirit Breaker,Pudge,Nyx Assassin;glim force ags;bkb blink
+Lifestealer;Ancient Apparition,Winter Wyvern,Viper;radi sny bkb;ghost halb
+Lina;Anti-Mage,Nyx Assassin,Spectre;bkb eul sj;mage pipe
+Lion;Anti-Mage,Lifestealer,Nyx Assassin;blink aether ags;bkb linken
+Lone Druid;Lion,Ursa,Outworld Destroyer;radi bkb mjo;crim halb
+Luna;Axe,Phantom Assassin,Earthshaker;manta bkb bfly;bm pipe
+Lycan;Earthshaker,Viper,Sven;des bkb ac;crim halb
+Magnus;Silencer,Rubick,Disruptor;blink bkb refr;eul force
+Marci;Lion,Razor,Winter Wyvern;bkb aby sat;halb ghost
+Mars;Lifestealer,Viper,Ursa;blink bkb des;force bkb
+Medusa;Anti-Mage,Phantom Lancer,Invoker;manta skadi bfly;diff
+Meepo;Earthshaker,Winter Wyvern,Sven;blink ags skadi;mjo shiva
+Mirana;Spirit Breaker,Nyx Assassin,Bloodseeker;mael manta ags;linken bkb
+Monkey King;Viper,Lion,Winter Wyvern;des bkb sat;force ghost
+Morphling;Anti-Mage,Ancient Apparition,Lion;manta ether skadi;hex orchid
+Muerta;Anti-Mage,Phantom Assassin,Nyx Assassin;mael bkb hurr;bkb mage
+Naga Siren;Earthshaker,Sven,Axe;radi manta heart;mjo crim
+Nature’s Prophet;Spirit Breaker,Storm Spirit,Clockwerk;orchid mael hex;orchid blink
+Necrophos;Ancient Apparition,Anti-Mage,Doom;radi shiva ags;sv null
+Night Stalker;Viper,Outworld Destroyer,Ursa;blink bkb ags;ghost force
+Nyx Assassin;Slardar,Bounty Hunter,Omniknight;blink dagon ether;dust lotus
+Ogre Magi;Ancient Apparition,Anti-Mage,Lifestealer;aether hex ags;bkb lotus
+Omniknight;Ancient Apparition,Doom,Outworld Destroyer;gg glim ags;null sv
+Oracle;Silencer,Nyx Assassin,Spirit Breaker;aether glim ags;orchid blink
+Outworld Destroyer;Spirit Breaker,Nyx Assassin,Clockwerk;blink bkb hex;bkb blink
+Pangolier;Disruptor,Lion,Silencer;blink diff bkb;hex rod
+Phantom Assassin;Axe,Winter Wyvern,Lion;des bf bkb;mkb halb
+Phantom Lancer;Earthshaker,Sven,Ember Spirit;diff manta heart;mjo crim
+Phoenix;Silencer,Ursa,Troll Warlord;shiva ags refr;blink bkb
+Primal Beast;Viper,Necrophos,Winter Wyvern;blink bm ags;force halb
+Puck;Silencer,Doom,Nyx Assassin;blink eul hex;orchid rod
+Pudge;Lifestealer,Ursa,Viper;blink ags bm;force linken
+Pugna;Nyx Assassin,Spirit Breaker,Lifestealer;aether glim dagon;bkb blink
+Queen of Pain;Anti-Mage,Lion,Outworld Destroyer;orchid bkb shiva;hex pipe
+Razor;Lifestealer,Juggernaut,Ursa;sny bkb ac;hurr eul
+Riki;Slardar,Bounty Hunter,Axe;diff manta skadi;dust gem
+Ringmaster;Spirit Breaker,Nyx Assassin,Clockwerk;aether force glim;bkb lotus
+Rubick;Spirit Breaker,Nyx Assassin,Pudge;aether blink force;blink bkb
+Sand King;Silencer,Disruptor,Rubick;blink bkb ags;eul gem
+Shadow Demon;Spirit Breaker,Lifestealer,Nyx Assassin;aether glim blink;bkb blink
+Shadow Fiend;Clockwerk,Spirit Breaker,Phantom Assassin;blink bkb sat;blink orchid
+Shadow Shaman;Lifestealer,Juggernaut,Earthshaker;blink aether refr;bkb crim
+Silencer;Anti-Mage,Lifestealer,Spirit Breaker;force glim ags;bkb manta
+Skywrath Mage;Anti-Mage,Nyx Assassin,Spirit Breaker;rod aether ags;bkb mage
+Slardar;Viper,Venomancer,Necrophos;blink bkb ac;force ghost
+Slark;Axe,Bloodseeker,Lion;diff sb skadi;dust hex
+Snapfire;Spirit Breaker,Nyx Assassin,Phantom Assassin;force glim ags;bkb blink
+Sniper;Spirit Breaker,Spectre,Clockwerk;mael hurr dae;blink bm
+Spectre;Anti-Mage,Lifestealer,Ursa;radi manta heart;diff orchid
+Spirit Breaker;Phantom Lancer,Winter Wyvern,Venomancer;bm shard sny;force linken
+Storm Spirit;Anti-Mage,Silencer,Lion;blood hex bkb;orchid hex
+Sven;Axe,Winter Wyvern,Venomancer;mom blink bkb;ghost halb
+Techies;Zeus,Nature’s Prophet,Rattletrap;aether eul force;gem dust
+Templar Assassin;Venomancer,Viper,Jakiro;des blink bkb;mjo orchid
+Terrorblade;Earthshaker,Axe,Leshrac;manta skadi bfly;mjo halb
+Tidehunter;Silencer,Rubick,Ursa;blink refr pipe;bkb force
+Timbersaw;Necrophos,Silencer,Outworld Destroyer;blood shiva bm;sv orchid
+Tinker;Spirit Breaker,Nyx Assassin,Clockwerk;blink hex shiva;blink pipe
+Tiny;Lifestealer,Viper,Ursa;blink des dae;ghost linken
+Treant Protector;Timbersaw,Lifestealer,Doom;blink mek solar;bkb gem
+Troll Warlord;Axe,Lion,Winter Wyvern;bf bkb sat;halb ghost
+Tusk;Lifestealer,Juggernaut,Viper;blink solar ags;force eul
+Underlord;Anti-Mage,Lifestealer,Necrophos;pipe crim shiva;sv force
+Undying;Ancient Apparition,Lifestealer,Viper;mek bm shiva;sv halb
+Ursa;Venomancer,Lion,Winter Wyvern;blink bkb sat;ghost halb
+Vengeful Spirit;Nyx Assassin,Pudge,Bristleback;solar force ags;linken bkb
+Venomancer;Anti-Mage,Lifestealer,Omniknight;pipe force ags;bkb eul
+Viper;Spirit Breaker,Phantom Lancer,Ursa;mael hurr ags;blink bkb
+Visage;Earthshaker,Axe,Winter Wyvern;ac solar ags;crim mjo
+Void Spirit;Silencer,Disruptor,Lion;ags bkb shiva;hex orchid
+Warlock;Spirit Breaker,Anti-Mage,Nyx Assassin;refr ags gg;eul crim
+Weaver;Slardar,Lion,Bloodseeker;linken mjo des;dust orchid
+Windranger;Phantom Assassin,Spirit Breaker,Lifestealer;mael blink bkb;mkb bm
+Winter Wyvern;Silencer,Nyx Assassin,Spirit Breaker;aether glim blink;bkb orchid
+Witch Doctor;Lifestealer,Juggernaut,Pudge;glim ags force;bkb lotus
+Wraith King;Anti-Mage,Phantom Lancer,Lion;mom blink bkb;diff halb
+Zeus;Anti-Mage,Nyx Assassin,Spectre;aether ags refr;pipe mage
+Bex & Bogg;;;`.replaceAll("Rattletrap","Tinker").split("\n").map(s=>s.split(";")).sort((a,b)=>a[0].localeCompare(b[0]));
+const W={bkb:"Blocks most enemy spells",bf:"Cleave and faster farming",manta:"Illusions; removes many debuffs",aby:"Stuns through spell immunity",blink:"Jump in to start or escape",bm:"Returns damage to attackers",pipe:"Team shield against magic",crim:"Team block against physical hits",force:"Push yourself or an ally out",glim:"Hides and shields an ally",ghost:"Stops physical attacks on you",eul:"Cyclone to dispel or interrupt",lotus:"Reflects targeted spells",hex:"Instantly disables one hero",orchid:"Silences a slippery caster",null:"Strips buffs and saves",mkb:"Hits through evasion",halb:"Disarms an attacker",ac:"Armor for team, less for enemies",shiva:"Slows attacks and cuts healing",sv:"Cuts healing and drains health",ags:"Upgrades a hero ability",des:"Lowers enemy armor",dae:"Big critical hits",bfly:"Evasion and attack speed",skadi:"Slows and reduces healing",sat:"Lifesteal and strong dispel",linken:"Blocks one targeted spell",mael:"Chain lightning damage",mom:"Fast attacks, but lowers defense",radi:"Burn damage around you",heart:"Huge health and regeneration",gg:"Team heal and mana",mek:"Team heal",aether:"Longer cast range",refr:"Use big spells twice",dagon:"Burst damage",ether:"Ghost form and magic burst",kaya:"Spell power and durability",blood:"Spell lifesteal and mana",sb:"Invisibility; breaks passives",diff:"Burns mana and slows",mage:"Weakens enemy spell damage",gem:"Reveals wards and invisible heroes",dust:"Reveals invisible heroes",sny:"Damage, speed and status resistance",arc:"Team mana",drums:"Team movement speed",shard:"Extra ability upgrade",solar:"Buffs an ally or weakens an enemy",hurr:"Creates distance and lets you attack",gle:"Roots groups of enemies",mjo:"Clears waves and illusions",rod:"Roots a target",wind:"Cyclone with repositioning",har:"Closes the gap",hotd:"Control a strong creep",sj:"Invisibility to start or escape"};
+const A={am:"Anti-Mage",pa:"Phantom Assassin",wk:"Wraith King",sf:"Shadow Fiend",aa:"Ancient Apparition",cm:"Crystal Maiden",qop:"Queen of Pain",od:"Outworld Destroyer",np:"Nature’s Prophet",pl:"Phantom Lancer",ck:"Chaos Knight",es:"Earthshaker",ta:"Templar Assassin",wr:"Windranger",bh:"Bounty Hunter"};
+const $=i=>document.getElementById(i),slug=n=>n.toLowerCase().replace(/[^a-z]+/g,"-");
+let F=[],R=[],only=false;try{R=JSON.parse(localStorage.rec)||[]}catch(e){}try{F=JSON.parse(localStorage.fav)||[]}catch(e){}
+const WP={"🗡️":"Abaddon,Anti-Mage,Bounty Hunter,Chaos Knight,Dawnbreaker,Dragon Knight,Ember Spirit,Juggernaut,Kez,Kunkka,Legion Commander,Morphling,Phantom Assassin,Riki,Slark,Sven,Terrorblade,Wraith King,Alchemist,Pangolier,Templar Assassin",
+"🪓":"Axe,Beastmaster,Troll Warlord,Timbersaw,Centaur Warrunner","🏹":"Clinkz,Drow Ranger,Hoodwink,Medusa,Mirana,Windranger","🔨":"Earthshaker,Elder Titan,Omniknight,Magnus,Primal Beast,Spirit Breaker,Tidehunter,Ogre Magi,Faceless Void,Marci",
+"🔱":"Huskar,Mars,Phantom Lancer,Slardar,Monkey King,Naga Siren,Gyrocopter","🔫":"Sniper,Muerta,Snapfire","💣":"Techies,Tinker,Clockwerk,Batrider","🪝":"Pudge,Sand King,Nyx Assassin",
+"🐾":"Bloodseeker,Broodmother,Lifestealer,Lone Druid,Lycan,Night Stalker,Ursa,Weaver,Meepo","✊":"Brewmaster,Bristleback,Tiny,Tusk,Underlord,Undying,Earth Spirit,Spectre","🎵":"Largo"};
+const wp=n=>Object.keys(WP).find(k=>WP[k].split(",").includes(n))||(n.startsWith("Bex")?"❔":"🪄");
+const av=(n,b="")=>`<span class="v ${b}" aria-hidden="true">${wp(n)}</span>`;
+const card=n=>`<button class="h" data-h="${slug(n)}">${av(n)}<span>${n}</span></button>`;
+const items=s=>s.split(" ").map(k=>`<div class="it"><b>${I[k]||k}</b><small>${W[k]||""}</small></div>`).join("");
+function list(){const q=$("q").value.trim().toLowerCase();const r=D.filter(([n])=>fit(n)&&(!only||F.includes(n))&&(n.toLowerCase().includes(q)||A[q]==n));$("l").innerHTML=r.map(h=>card(h[0])).join("")||`<p>${only&&!q?"No favorites yet. Open a hero and tap Save.":"No hero found. Try a shorter name."}</p>`;$("rc").innerHTML=!q&&!only&&!RL&&!LN&&R.length?`<h3>Recently viewed</h3><div class="g">${R.map(card).join("")}</div><h3>All heroes</h3>`:"";$("all").className=only?"":"on";$("fav").className=only?"on":""}
+function route(){const h=D.find(x=>slug(x[0])==location.hash.slice(1));$("home").hidden=!!h;$("d").hidden=!h;if(!h){list();return}const[n,c,core,vs]=h,good=D.filter(x=>x[1].split(",").includes(n));
+$("d").innerHTML=`<button data-h="">Back to heroes</button><div class="top">${av(n,"big")}<h2>${n}</h2><button id="s">${F.includes(n)?"★ Saved":"☆ Save"}</button></div>`+(c?`<div class="tabs"><button data-t="0" class="on">Facing ${n}</button><button data-t="1">Playing ${n}</button></div><section><h3>Heroes that counter ${n}</h3><div class="g">${c.split(",").map(card).join("")}</div>${c.split(",").map(x=>`<div class="it"><b>Playing ${x}</b><small>${U[x]||""}</small></div>`).join("")}<h3>Items to buy against ${n}</h3>${items(vs)}</section><section hidden><h3>Core items when you play ${n}</h3><div class="core">${items(core)}</div><h3>${n} is listed as a counter to</h3>${good.length?`<div class="g">${good.map(x=>card(x[0])).join("")}</div>`:"<p>No heroes in this guide.</p>"}</section>`:"<p>Released December 9, 2026. No counters or items here yet.</p>");
+R=[n,...R.filter(x=>x!=n)].slice(0,4);try{localStorage.rec=JSON.stringify(R)}catch(e){}const T=$("d").querySelectorAll("[data-t]"),S=$("d").querySelectorAll("section");T.forEach(b=>b.onclick=()=>T.forEach((t,i)=>{t.className=t==b?"on":"";S[i].hidden=t!=b}));$("s").onclick=()=>{F=F.includes(n)?F.filter(x=>x!=n):[...F,n];try{localStorage.fav=JSON.stringify(F)}catch(e){}route()};scrollTo(0,0)}
+document.onclick=e=>{const b=e.target.closest("[data-h]");if(b)location.hash=b.dataset.h};
+$("q").oninput=list;const go=f=>{only=f;location.hash="";route();scrollTo(0,0)};$("all").onclick=()=>{$("q").value="";go(false)};$("fav").onclick=()=>{$("q").value="";go(true)};$("find").onclick=()=>{go(false);$("q").focus()};const U={"Abaddon":"Dispel allies with Aphotic Shield.","Ancient Apparition":"Land Ice Blast as the fight starts to stop healing.","Anti-Mage":"Drain mana with attacks; save Counterspell for key spells.","Axe":"Blink and Berserker’s Call to catch them.","Bane":"Lock the key target with Fiend’s Grip.","Bloodseeker":"Rupture them so moving or escaping hurts.","Bounty Hunter":"Keep Track on them to see where they go.","Bristleback":"Turn your back to their damage and stack Viscous Nasal Goo.","Clockwerk":"Hookshot in and keep interrupting with Battery Assault.","Dazzle":"Save the focused ally with Shallow Grave.","Disruptor":"Glimpse them back, then trap them in Static Storm.","Doom":"Cast Doom on their most important hero.","Earthshaker":"Blink and Echo Slam when they group with units or illusions.","Ember Spirit":"Catch them with Searing Chains and clear units with Sleight of Fist.","Invoker":"Use Tornado to dispel and EMP to drain mana.","Jakiro":"Zone them out with Ice Path and Macropyre.","Legion Commander":"Blink and Duel when they are alone.","Leshrac":"Stun with Split Earth and stay close with Pulse Nova.","Lifestealer":"Use Rage to ignore spells while you attack.","Lion":"Hex them on sight; Mana Drain destroys illusions.","Medusa":"Hit groups with Split Shot and turn fights with Stone Gaze.","Nature’s Prophet":"Trap them with Sprout and split push away from them.","Necrophos":"Finish low targets with Reaper’s Scythe.","Nyx Assassin":"Time Spiked Carapace to stun them as they hit you.","Omniknight":"Dispel and protect allies when they commit.","Oracle":"Dispel with Fortune’s End and save allies with False Promise.","Outworld Destroyer":"Remove a threat with Astral Imprisonment.","Phantom Assassin":"Jump on the weak target with Phantom Strike.","Phantom Lancer":"Confuse them with illusions and keep your real hero back.","Puck":"Silence with Waning Rift; dodge with Phase Shift.","Pudge":"Hook them out of position, then Dismember.","Pugna":"Place Nether Ward to punish spellcasting.","Razor":"Steal their attack damage with Static Link.","Rubick":"Steal their big spell and use it back.","Silencer":"Hold Global Silence for when they start casting.","Slardar":"Use Corrosive Haze to reveal them and cut armor.","Slark":"Dispel with Dark Pact and stay on them to steal stats.","Spectre":"Use Haunt to reach their back line.","Spirit Breaker":"Charge the back line hero, then Nether Strike.","Storm Spirit":"Zip onto them and pull with Electric Vortex.","Sven":"Cleave through illusions and grouped units.","Timbersaw":"Hit them with Whirling Death to weaken their main attribute.","Tinker":"Make their attacks miss with Laser.","Troll Warlord":"Save Battle Trance to survive their burst.","Ursa":"Stay on one target to stack Fury Swipes.","Vengeful Spirit":"Swap them into your team.","Venomancer":"Wear them down with poison and slows.","Viper":"Lane against them and use Nethertoxin to break passives.","Winter Wyvern":"Winter’s Curse makes their team attack one of their own.","Zeus":"Reveal and chip them with your lightning."};
+const C="Abaddon,Alchemist,Anti-Mage,Arc Warden,Bloodseeker,Chaos Knight,Clinkz,Drow Ranger,Faceless Void,Gyrocopter,Juggernaut,Kez,Lifestealer,Luna,Medusa,Monkey King,Morphling,Muerta,Naga Siren,Phantom Assassin,Phantom Lancer,Razor,Slark,Sniper,Spectre,Sven,Templar Assassin,Terrorblade,Troll Warlord,Ursa,Weaver,Wraith King,Lycan,Lone Druid,Riki";
+const M="Arc Warden,Ember Spirit,Huskar,Invoker,Kunkka,Leshrac,Lina,Meepo,Necrophos,Outworld Destroyer,Puck,Queen of Pain,Shadow Fiend,Sniper,Storm Spirit,Templar Assassin,Tinker,Tiny,Viper,Void Spirit,Zeus,Death Prophet,Dragon Knight,Pangolier,Windranger,Monkey King,Batrider";
+const O="Abaddon,Axe,Beastmaster,Brewmaster,Bristleback,Broodmother,Centaur Warrunner,Dark Seer,Dawnbreaker,Doom,Enigma,Legion Commander,Lycan,Magnus,Mars,Night Stalker,Pangolier,Primal Beast,Sand King,Slardar,Tidehunter,Timbersaw,Underlord,Visage,Razor,Viper,Necrophos,Largo";
+const P="Bounty Hunter,Clockwerk,Dark Willow,Earth Spirit,Earthshaker,Elder Titan,Enigma,Hoodwink,Marci,Mirana,Nature’s Prophet,Nyx Assassin,Phoenix,Pudge,Rubick,Skywrath Mage,Spirit Breaker,Techies,Tusk,Windranger,Snapfire";
+const Q="Ancient Apparition,Bane,Chen,Crystal Maiden,Dazzle,Disruptor,Enchantress,Grimstroke,Io,Jakiro,Keeper of the Light,Lich,Lion,Ogre Magi,Omniknight,Oracle,Pugna,Ringmaster,Shadow Demon,Shadow Shaman,Silencer,Treant Protector,Undying,Vengeful Spirit,Venomancer,Warlock,Winter Wyvern,Witch Doctor,Largo";
+const G={"Carry":C,"Support":P+","+Q,"Initiator":"Axe,Batrider,Beastmaster,Centaur Warrunner,Clockwerk,Dark Seer,Earth Spirit,Earthshaker,Elder Titan,Enigma,Legion Commander,Magnus,Mars,Night Stalker,Pangolier,Primal Beast,Puck,Sand King,Slardar,Spirit Breaker,Tidehunter,Tusk","Durable":"Abaddon,Alchemist,Axe,Bristleback,Centaur Warrunner,Dawnbreaker,Doom,Dragon Knight,Huskar,Largo,Mars,Primal Beast,Slardar,Tidehunter,Timbersaw,Underlord,Undying,Wraith King"};
+const L={"Safe lane":C+","+Q,"Mid lane":M,"Off lane":O+","+P};
+let RL="",LN="";try{[RL,LN]=JSON.parse(localStorage.flt)}catch(e){}if(!G[RL])RL="";if(!L[LN])LN="";const has=(s,n)=>s.split(",").includes(n),fit=n=>(!RL||has(G[RL],n))&&(!LN||has(L[LN],n));
+const opt=(o,t)=>`<option value="">${t}</option>`+Object.keys(o).map(k=>`<option>${k}</option>`).join("");
+document.querySelectorAll(".fl").forEach(f=>{f.innerHTML=`<select aria-label="Role">${opt(G,"Any role")}</select><select aria-label="Lane">${opt(L,"Any lane")}</select>`;f.children[0].value=RL;f.children[1].value=LN;f.onchange=()=>{const[a,b]=f.children;RL=a.value;LN=b.value;try{localStorage.flt=JSON.stringify([RL,LN])}catch(e){}document.querySelectorAll(".fl").forEach(x=>{x.children[0].value=RL;x.children[1].value=LN});list();draft()}});
+let E=[];const ch=(n,x="")=>`<button class="h" data-e="${n}">${av(n)}<span>${n}${x}</span></button>`;
+function draft(){const q=$("dq").value.trim().toLowerCase(),S={};E.forEach(e=>D.find(h=>h[0]==e)[1].split(",").filter(c=>c&&!E.includes(c)&&fit(c)).forEach(c=>(S[c]=S[c]||[]).push(e)));
+$("en").innerHTML=E.map(n=>ch(n," ✕")).join("");
+$("res").innerHTML=E.length?`<h3>Best picks</h3>`+Object.entries(S).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).slice(0,8).map(([n,v])=>`<div class="it"><b>${wp(n)} ${n}</b><small>Counters ${v.length} of ${E.length}: ${v.join(", ")}</small></div>`).join(""):"";
+$("pick").innerHTML=E.length<5?D.filter(([n])=>!E.includes(n)&&(n.toLowerCase().includes(q)||A[q]==n)).map(h=>ch(h[0])).join(""):"<p>Five picked. Tap one above to remove it.</p>"}
+$("dr").addEventListener("click",ev=>{const b=ev.target.closest("[data-e]");if(!b)return;const n=b.dataset.e;if(E.includes(n))E=E.filter(x=>x!=n);else if(E.length<5){E.push(n);$("dq").value=""}draft()});
+$("dq").oninput=draft;$("clr").onclick=()=>{E=[];$("dq").value="";draft()};$("draft").onclick=()=>{location.hash="draft";route()};
+const r0=route;route=()=>{r0();const on=location.hash=="#draft";$("dr").hidden=!on;$("draft").className=on?"on":"";if(on){$("home").hidden=true;$("all").className=$("fav").className="";draft();scrollTo(0,0)}};
+onhashchange=route;route();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
